@@ -1,6 +1,7 @@
 <!-- Ad Maiorem Dei Gloriam! -->
 # CPaint
-A basic paint editor made in C with Raylib!
+A basic paint editor made in C with Raylib! note: I know it defaults clearing to purple lol
+![Screenshot](.github/screenshot.png)
 
 ## Why it was made
 I wanted to test my skills in a low level language without AI. This was really hard, but really rewarding when it did well XP. This project was made for [Hack Club Phantom](https://phantom.hackclub.com), and all the troubleshotting is self documented on the commits!
