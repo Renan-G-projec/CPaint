@@ -6,16 +6,22 @@ set(C_STANDARD_REQUIRED 11)
 set(SRC external/raygui.c src/main.c src/canvas.c src/gui.c src/history_buffer.c src/dynamic_string.c src/viewport.c)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# TODO: change to fetch-content
-find_package(raylib REQUIRED)
 
 include(FetchContent)
+
 FetchContent_Declare(
     nvdialog
     GIT_REPOSITORY https://github.com/tseli0s/nvdialog.git
     GIT_TAG master
 )
-FetchContent_MakeAvailable(nvdialog)
+
+FetchContent_Declare(
+    raylib
+    GIT_REPOSITORY https://github.com/raysan5/raylib.git
+    GIT_TAG master
+)
+
+FetchContent_MakeAvailable(nvdialog raylib)
 
 add_executable(CPaint)
 target_sources(CPaint PRIVATE ${SRC})
