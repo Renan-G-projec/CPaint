@@ -21,15 +21,6 @@ typedef struct {
     CPaintDynamicString filename;
 } Canvas;
 
-typedef struct {
-    Color color;
-    Vector2 current_pos;
-    Vector2 last_pos;
-    float size;
-    bool changed_size;
-    bool is_locked; 
-} Brush;
-
 void canvas_draw_and_connect(Canvas *canvas, Vector2 position, float size, Color color);
 void canvas_on_stop_drawing(Canvas *canvas);
 

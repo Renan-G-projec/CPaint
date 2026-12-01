@@ -77,6 +77,26 @@ void gui_update(GuiData *data)
                 printf("Could not export canvas %s\n", file);
             }
         }
-        GuiUnlock();
     }
+
+    if (GuiButton(GUI_OPEN_BUTTON_RECT, "Open File"))
+    {
+        NvdFileDialog *dialog = nvd_open_file_dialog_new("Open File", ".png");
+        if (!dialog)
+        {
+            printf("Error: Could not open the file dialog: %s\n", NVD_CSTR(nvd_stringify_error((nvd_get_error()))));
+            GuiUnlock();
+            return;
+        }
+
+        NvdDynamicString *file_to_save = nvd_get_file_location(dialog);
+        if (file_to_save)
+        {
+            printf("Tryed opening file: %s\n", NVD_CSTR(file_to_save));
+            canvas_load(data->current_canvas, NVD_CSTR(file_to_save));
+        }
+
+        nvd_free_object(dialog);
+    }
+    GuiUnlock();
 }

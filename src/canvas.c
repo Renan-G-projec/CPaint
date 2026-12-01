@@ -15,6 +15,41 @@ bool canvas_save(Canvas *canvas, const char *filepath)
     return success;
 }
 
+bool canvas_load(Canvas *canvas, const char *filepath)
+{
+    Texture2D loaded_image = LoadTexture(filepath);
+    if (loaded_image.id <= 0)
+    {
+        printf("Error: Could not open file lol...\n");
+        return false;
+    }
+
+    UnloadRenderTexture(canvas->tex);
+
+    canvas->tex = LoadRenderTexture(loaded_image.width, loaded_image.height);
+
+    BeginTextureMode(canvas->tex);
+    
+    ClearBackground(PURPLE);
+    DrawTexture(loaded_image, 0, 0, WHITE);
+
+    EndTextureMode();
+
+    UnloadTexture(loaded_image);
+    
+    canvas->is_drawing = false;
+    canvas->last_draw_position = (Vector2){0.0f, 0.0f};
+
+    dynamic_string_set(&(canvas->filename), filepath);
+    canvas->is_first_save = false;
+    
+
+    history_buffer_clear(&(canvas->undo_buffer));
+    history_buffer_clear(&(canvas->redo_buffer));
+
+    return true;
+}
+
 void canvas_draw_and_connect(Canvas *canvas, Vector2 position, float size, Color color)
 {
     DrawCircleV(position, size, color);
